@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#15302f"/>
-  <rect x="14" y="36" width="11" height="16" rx="2" fill="#1a8f8a"/>
-  <rect x="31" y="24" width="11" height="28" rx="2" fill="#4fb3ad"/>
-  <rect x="48" y="14" width="11" height="38" rx="2" fill="#9fe0db"/>
+  <!-- Das Zeichen im Browser-Tab. Dieselben drei Balken und dieselben
+       Farben wie im Vorschaubild (vorschaubild-quelle.svg) und auf der
+       Seite: dunkler Grund, ein warmes Gold. Wird beides geaendert,
+       hier mit aendern. -->
+  <rect width="64" height="64" rx="12" fill="#10151a"/>
+  <rect x="14" y="36" width="11" height="16" rx="2" fill="#9c7738"/>
+  <rect x="31" y="24" width="11" height="28" rx="2" fill="#e8b55a"/>
+  <rect x="48" y="14" width="11" height="38" rx="2" fill="#f3c877"/>
 </svg>

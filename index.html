@@ -99,8 +99,8 @@
     </li>
     <li>
       <a href="#werkzeug">
-        <span class="zahl">2,9<span class="mal">×</span></span>
-        <span class="satz">so teuer ist die zweite Hälfte der Schadenssteigerung wie die erste</span>
+        <span class="zahl">32<span class="mal">×</span></span>
+        <span class="satz">so viel Schaden bringt eine Wiedergeburt am Anfang der Kurve wie am Ende</span>
       </a>
     </li>
     <li>
@@ -407,24 +407,27 @@ return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
     <figcaption class="davor">
       <strong>So liest man das Bild:</strong> Nach rechts der Aufwand in Wiedergeburten, nach
       oben der Schaden, den der beste Plan dafür erreicht. Ganz links der Punkt, an dem der
-      Rang gerade eben erreicht ist.
+      Rang gerade eben erreicht ist. Rechts endet nicht das System, sondern die Rechnung –
+      weiter als 2.000 Wiedergeburten plant ohnehin niemand.
     </figcaption>
-    <img src="diagramm-aufwand.svg" alt="Kurve des erreichbaren Schadens über der Anzahl Wiedergeburten für den Rang Uriel. Sie steigt zunächst steil und flacht dann deutlich ab.">
+    <img src="diagramm-aufwand.svg" alt="Kurve des erreichbaren Schadens über der Anzahl Wiedergeburten für den Rang Uriel. Sie springt in den ersten rund 95 Wiedergeburten nach dem Rang steil nach oben und verläuft danach fast flach.">
   </figure>
 
   <p>
-    Das Beispiel: Rang <strong>Uriel</strong>, von null gestartet. Ihn überhaupt zu erreichen
-    kostet rund <strong>650 Wiedergeburten</strong>. Alles herauszuholen, was das System
-    hergibt, kostet <strong>1.963</strong> – das Dreifache.
+    Das Beispiel: Rang <strong>Uriel</strong>, bei null angefangen, alle Nodes leer. Ihn
+    überhaupt zu erreichen kostet <strong>168 Wiedergeburten</strong>, und der billigste Plan
+    dafür bringt nebenbei schon 5.353 Schaden. Nach oben gibt es keine natürliche Grenze: Alle
+    78 Nodes auf ihren besten Wurf zu bringen wären über <strong>400.000 Wiedergeburten</strong>
+    – das erreicht niemand. Die Frage lautet deshalb nicht, wo Schluss ist, sondern was der
+    nächste Einsatz noch bringt.
   </p>
 
   <p class="ergebnis">
-    Dazwischen verläuft die Kurve sehr ungleich. <strong>Die halbe Steigerung ist schon nach
-    985 Wiedergeburten erreicht.</strong> Vom Rang bis dorthin sind es nur 335 weitere, die
-    zweite Hälfte kostet dagegen 978 – fast das Dreifache. Die Rechnung dazu:
-    985&nbsp;−&nbsp;650&nbsp;=&nbsp;335, 1.963&nbsp;−&nbsp;985&nbsp;=&nbsp;978 und
-    978&nbsp;÷&nbsp;335&nbsp;≈&nbsp;2,9. Wo man aussteigt, kann das Werkzeug niemandem abnehmen.
-    Aber es sagt einem, was die Entscheidung kostet.
+    Am Anfang sehr viel mehr als später. <strong>95 Wiedergeburten nach dem Rang ist der
+    Schaden fast siebenmal so hoch</strong> – aus 5.353 werden 36.072. Die folgenden 1.600
+    verdoppeln ihn nicht einmal. Je Wiedergeburt sind das vorn rund 324 Schaden und hinten
+    noch 10, also das 32-fache. Wo man aussteigt, kann das Werkzeug niemandem abnehmen. Aber
+    es sagt einem, was die Entscheidung kostet.
   </p>
 
   <p>
