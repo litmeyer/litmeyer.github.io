@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Quelle fuer vorschaubild.png (1200 x 630).
+     Das ist das Bild, das Mail, Slack, Teams, WhatsApp und LinkedIn
+     neben dem Link anzeigen. Bewusst ohne Zahlen: Zahlen veralten,
+     ein Logo nicht.
+     Nach einer Aenderung neu rendern - siehe vorschaubild-rendern.cmd
+     eine Ebene ueber dem website-Ordner.
+     Farben wie auf der Seite (dunkler Grund, ein warmes Gold). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#10151a"/>
+
+  <!-- dasselbe Zeichen wie im Browser-Tab: drei steigende Balken -->
+  <g>
+    <rect x="510" y="248" width="44" height="64"  rx="6" fill="#9c7738"/>
+    <rect x="578" y="200" width="44" height="112" rx="6" fill="#e8b55a"/>
+    <rect x="646" y="160" width="44" height="152" rx="6" fill="#f3c877"/>
+  </g>
+
+  <text x="600" y="432" text-anchor="middle" font-family="Segoe UI, system-ui, Arial, sans-serif"
+        font-size="76" font-weight="700" fill="#f4f7f7">Jonas Litmeyer</text>
+
+  <text x="600" y="494" text-anchor="middle" font-family="Segoe UI, system-ui, Arial, sans-serif"
+        font-size="36" fill="#8a9aa0">Datenanalyse und Simulation</text>
+
+  <rect x="540" y="534" width="120" height="4" rx="2" fill="#e8b55a"/>
+</svg>
