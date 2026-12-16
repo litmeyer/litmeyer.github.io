@@ -3,6 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- SICHERHEIT
+
+     Diese Datei ist eine in sich geschlossene Kopie des Werkzeugs: kein
+     externer Verweis, kein Nachladen, kein eval, kein Empfang von
+     Nachrichten aus fremden Seiten. Der einzige Wert von aussen ist der
+     Parameter ?lang=, und der wird streng geprueft (nur "de" oder "en").
+
+     Die Richtlinie verbietet mit default-src 'none' alles und erlaubt
+     einzeln nur, was die Datei braucht. Das Entscheidende daran: Es gibt
+     keine erlaubte Verbindung nach aussen. Was hier eingegeben wird,
+     kann die Seite gar nicht weggeben - auch dann nicht, wenn sich
+     jemand Code hineinmogeln wuerde.
+
+     Warum hier 'unsafe-inline' steht und in index.html nicht: Diese Datei
+     wird aus dem Werkzeug heraus neu erzeugt. Stuenden hier Pruefwerte
+     (Hashes) der acht Skriptbloecke, waere das Werkzeug nach jeder neuen
+     Ausgabe stillschweigend tot, bis jemand neun Zahlen von Hand
+     nachtraegt. Das Risiko, das 'unsafe-inline' aufmacht - eingeschleuster
+     Code in der Seite -, setzt eine Luecke voraus, durch die ueberhaupt
+     etwas hineinkommt; die gibt es hier nicht, weil nichts von aussen
+     gelesen wird. Der Schutz, auf den es ankommt, bleibt bestehen.
+
+     Der Web Worker, in dem das Werkzeug rechnet, baut sich zur Laufzeit
+     selbst als blob: zusammen. Deshalb blob: an drei Stellen: worker-src
+     ist das Richtige, aber Safari kennt die Angabe nicht und schaut
+     stattdessen bei script-src beziehungsweise child-src nach. Ohne die
+     beiden wuerde das Werkzeug auf iPhones nicht rechnen. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' blob:; worker-src blob:; child-src blob:; base-uri 'none'; form-action 'none'">
+
+<!-- Die Seite, zu der dieses Werkzeug gehoert, soll nicht gefunden werden,
+     sondern nur aus Bewerbungen heraus erreichbar sein. Dann darf auch das
+     Werkzeug selbst nicht als Hintertuer in den Suchindex geraten. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>Myth Level Optimizer</title>
 <style>:root {
   --bg: #0d0f14; --panel: #151922; --panel2: #1b2130; --line: #262d3d; --text: #e6e9f0; --muted: #8b95aa;

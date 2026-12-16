@@ -2,6 +2,39 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+
+<!-- SICHERHEIT
+
+     GitHub Pages laesst keine eigenen HTTP-Kopfzeilen zu, deshalb steht die
+     Richtlinie hier als meta-Angabe. Sie muss weit oben stehen: sie gilt nur
+     fuer das, was nach ihr im Dokument kommt.
+
+     default-src 'none'  verbietet erst einmal alles. Was die Seite wirklich
+                         braucht, steht einzeln dahinter - alles andere, auch
+                         jede Verbindung nach aussen, ist damit unmoeglich.
+     img-src 'self'      nur Bilder aus diesem Ordner (die fuenf Diagramme,
+                         das Symbol). Keine Zaehlpixel von Dritten.
+     style-src 'self'    nur stil.css, kein Stil in der Seite selbst.
+     script-src 'self'   nur leiste.js. Deshalb steht das Skript in einer
+                         eigenen Datei und nicht hier drin: sonst braeuchte
+                         es hier einen Pruefwert seines Textes, der bei jeder
+                         Aenderung neu berechnet werden muesste.
+     base-uri 'none'     niemand kann per eingeschleustem <base> alle
+                         relativen Verweise umbiegen.
+     form-action 'none'  es gibt kein Formular; so bleibt es auch.
+
+     Was hier NICHT geht: frame-ancestors (gegen Einbettung in fremde Seiten)
+     wirkt nur als echte HTTP-Kopfzeile und wird in einer meta-Angabe
+     ignoriert. Dafuer waere ein anderer Hoster noetig.
+
+     Nach jeder Aenderung pruefen: Seite oeffnen, Entwicklerkonsole ansehen.
+     Eine blockierte Datei meldet sich dort - sonst nirgends. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+
+<!-- Beim Klick auf einen Verweis nach draussen erfaehrt die Zielseite sonst,
+     von welcher Adresse der Besucher kam. Diese Seite ist absichtlich nicht
+     auffindbar; die Adresse soll auch nicht nebenbei weitergereicht werden. -->
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jonas Litmeyer – Datenanalyse und Simulation</title>
 <meta name="description" content="Werkzeuge, die aus Wahrscheinlichkeiten konkrete Entscheidungen machen. Fünf Fallbeispiele aus eigener Entwicklung.">
@@ -99,8 +132,8 @@
     </li>
     <li>
       <a href="#werkzeug">
-        <span class="zahl">32<span class="mal">×</span></span>
-        <span class="satz">so viel Schaden bringt eine Wiedergeburt am Anfang der Kurve wie am Ende</span>
+        <span class="zahl">5<span class="von">Ränge</span></span>
+        <span class="satz">sind je nach Einsatz die beste Wahl – eine Faustregel gibt es nicht</span>
       </a>
     </li>
     <li>
@@ -185,7 +218,7 @@
       sind die erwarteten Gesamtkosten: <strong>hell ist günstig, dunkel ist teuer.</strong>
       Gesucht ist das hellste Feld.
     </figcaption>
-    <img src="heatmap-aufwertungskosten.svg" alt="Heatmap der erwarteten Gesamtkosten für alle 121 Strategien. Am günstigsten ist Safeguard ab +9 ohne Erfolgsbooster, 42.657 Alz.">
+    <img src="heatmap-aufwertungskosten.svg" width="620" height="500" loading="lazy" decoding="async" alt="Heatmap der erwarteten Gesamtkosten für alle 121 Strategien. Am günstigsten ist Safeguard ab +9 ohne Erfolgsbooster, 42.657 Alz.">
   </figure>
 
   <h3>Ergebnis</h3>
@@ -271,7 +304,7 @@ double expectedRepairCost = repairKitPrice / REPAIR_SUCCESS_PROB;
 return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
 
   <figure>
-    <img src="diagramm-beste-wahl.svg" alt="Balkenvergleich: optimale Zusammenstellung 4,8 Millionen gegenüber zehnmal Stufe 12 mit 11,0 Millionen.">
+    <img src="diagramm-beste-wahl.svg" width="620" height="420" loading="lazy" decoding="async" alt="Balkenvergleich: optimale Zusammenstellung 4,8 Millionen gegenüber zehnmal Stufe 12 mit 11,0 Millionen.">
   </figure>
 
   <p>
@@ -329,7 +362,7 @@ return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
   </p>
 
   <figure>
-    <img src="diagramm-kosten-nutzen.svg" alt="Kurve der kumulierten Kosten über den erreichten Nutzen. Bis 75 Prozent des Nutzens bleibt die Kurve flach, danach steigt sie steil an.">
+    <img src="diagramm-kosten-nutzen.svg" width="660" height="474" loading="lazy" decoding="async" alt="Kurve der kumulierten Kosten über den erreichten Nutzen. Bis 75 Prozent des Nutzens bleibt die Kurve flach, danach steigt sie steil an.">
     <figcaption>
       <strong>So liest man das Bild:</strong> Nach rechts wächst die erreichte Holy Power, nach
       oben die bis dahin ausgegebene Summe. Jeder Punkt auf der Kurve ist ein Schritt – eine
@@ -375,11 +408,20 @@ return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
 
   <p class="frage">
     Für dasselbe Myth-System gibt es auf
-    <a href="https://nipperlug.com/myth-level-planner" rel="noopener">nipperlug.com</a> bereits
+    <a href="https://nipperlug.com/myth-level-planner" rel="noopener noreferrer">nipperlug.com</a> bereits
     einen Planer, und der ist gut. Er kennt aber nur die beiden Ränder: den billigsten Weg zu
-    einem Rang, und das Maximum ohne Rücksicht auf den Preis. Was ein Spieler wissen will,
-    liegt dazwischen und lautet anders.
-    <strong>Was bringt mir der nächste Aufwand eigentlich noch?</strong>
+    einem Rang, und das Maximum ohne Rücksicht auf den Preis. Die Frage, die in der
+    Community offen war, liegt dazwischen.
+    <strong>Welcher Rang holt aus einem festen Einsatz den meisten Schaden heraus?</strong>
+  </p>
+
+  <p>
+    Verbreitet waren zwei Vorgehensweisen. Die eine setzte alles daran, mit den vorhandenen
+    Punkten den <strong>höchstmöglichen Rang</strong> zu erreichen, denn jeder Rang gibt feste
+    Boni obendrauf. Die andere kümmerte sich kaum um den Rang und steckte alles in den
+    <strong>Inhalt der Nodes</strong>. Beide verfolgten dasselbe Ziel – möglichst viel Schaden
+    – und für keine gab es einen Beleg, weil sich die beiden Wege nicht gegeneinander rechnen
+    ließen. Genau dafür ist das Werkzeug entstanden.
   </p>
 
   <p>
@@ -405,35 +447,49 @@ return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
 
   <figure>
     <figcaption class="davor">
-      <strong>So liest man das Bild:</strong> Nach rechts der Aufwand in Wiedergeburten, nach
-      oben der Schaden, den der beste Plan dafür erreicht. Ganz links der Punkt, an dem der
-      Rang gerade eben erreicht ist. Rechts endet nicht das System, sondern die Rechnung –
-      weiter als 2.000 Wiedergeburten plant ohnehin niemand.
+      <strong>So liest man das Bild:</strong> Nach rechts, wie viele Wiedergeburten man
+      einsetzen will; nach oben der Schaden, den der beste Plan dafür erreicht. Jeder Zielrang
+      hat seine eigene Farbe – welche, sagt die Legende über dem Bild. Golden gestrichelt ist
+      immer die Kurve, die bei diesem Budget das beste Ergebnis liefert – und das ist nicht
+      immer dieselbe.
     </figcaption>
-    <img src="diagramm-aufwand.svg" alt="Kurve des erreichbaren Schadens über der Anzahl Wiedergeburten für den Rang Uriel. Sie springt in den ersten rund 95 Wiedergeburten nach dem Rang steil nach oben und verläuft danach fast flach.">
+    <img src="diagramm-rangwahl.svg" width="700" height="586" loading="lazy" decoding="async" alt="Schaden über dem Budget an Wiedergeburten, eine Kurve je Zielrang. Die Kurven kreuzen sich: das beste Ergebnis liefert nacheinander Angelus, Archangel, Raphael, Uriel und ab 823 Wiedergeburten Michael. Welcher Rang der beste ist, hängt also vom Budget ab.">
   </figure>
 
   <p>
-    Das Beispiel: Rang <strong>Uriel</strong>, bei null angefangen, alle Nodes leer. Ihn
-    überhaupt zu erreichen kostet <strong>168 Wiedergeburten</strong>, und der billigste Plan
-    dafür bringt nebenbei schon 5.353 Schaden. Nach oben gibt es keine natürliche Grenze: Alle
-    78 Nodes auf ihren besten Wurf zu bringen wären über <strong>400.000 Wiedergeburten</strong>
-    – das erreicht niemand. Die Frage lautet deshalb nicht, wo Schluss ist, sondern was der
-    nächste Einsatz noch bringt.
+    Die offene Frage, durchgerechnet: bei null angefangen, alle 78 Nodes leer,
+    <strong>500 Wiedergeburten</strong> Einsatz. Der Node-Weg kommt damit auf 60.273
+    Schaden – wer nur auf die Nodes schaut, landet nebenbei bei Rang Angelus. Der Rang-Weg
+    zieht bis <strong>Michael</strong> durch, dem höchsten Rang, der mit diesem Einsatz
+    überhaupt erreichbar ist, und kommt auf 71.491.
   </p>
 
   <p class="ergebnis">
-    Am Anfang sehr viel mehr als später. <strong>95 Wiedergeburten nach dem Rang ist der
-    Schaden fast siebenmal so hoch</strong> – aus 5.353 werden 36.072. Die folgenden 1.600
-    verdoppeln ihn nicht einmal. Je Wiedergeburt sind das vorn rund 324 Schaden und hinten
-    noch 10, also das 32-fache. Wo man aussteigt, kann das Werkzeug niemandem abnehmen. Aber
-    es sagt einem, was die Entscheidung kostet.
+    Am besten ist keiner von beiden. Am meisten holt der Mittelweg heraus: Rang
+    <strong>Uriel</strong> mit <strong>73.910</strong>. Der Node-Weg lag damit 18 Prozent
+    daneben – der Rang-Weg aber nur gut drei, und so knapp lässt sich das nach Gefühl nicht
+    entscheiden. Vor allem gibt es keine Regel, die man sich merken könnte:
+    Bei 350 Wiedergeburten gewinnt nicht Uriel, sondern <strong>Raphael</strong>, ab 823
+    <strong>Michael</strong>. Über den ganzen gezeigten Bereich sind <strong>fünf
+    verschiedene Ränge</strong> einmal die beste Wahl.
   </p>
 
   <p>
-    Bei null anfangen muss dabei niemand. Wer einträgt, was auf seinen Nodes heute schon steht,
-    bekommt nicht den theoretischen Gesamtpreis, sondern den <strong>Restaufwand</strong> von
-    genau diesem Punkt aus – und die Reihenfolge, in der es sich am meisten lohnt.
+    Dabei muss der Zielrang von Anfang an feststehen. Wer unterwegs umschwenkt, hat bis dahin
+    auf den alten Rang hin geplant – auch bei den Nodes, die gar keinen Schaden bringen – und
+    gibt den Vorsprung wieder her. Genau deshalb hilft es, die Frage vorher rechnen zu können:
+    Entschieden wird sie, bevor man weiß, wie weit man am Ende kommt.
+  </p>
+
+  <p>
+    Bei null anfangen muss dabei niemand, und für die meisten fängt es da erst an. Wer
+    einträgt, was auf seinen Nodes heute schon steht, bekommt nicht den theoretischen
+    Gesamtpreis, sondern den <strong>Restaufwand</strong> von genau diesem Punkt aus – und die
+    Reihenfolge, in der es sich am meisten lohnt. Das kann die Antwort umdrehen: Auf meinem
+    eigenen Charakter stecken schon 472 Wiedergeburten, zurücknehmen lässt sich davon nichts,
+    und mehr als 50.000 Myth Points kann man im Spiel nicht gleichzeitig ansammeln. Für mich
+    ist deshalb <strong>Raphael</strong> das Optimum – obwohl die Rechnung von null bei
+    meinem Einsatz Uriel nennt.
   </p>
 
   <h3>Was daraus geworden ist</h3>
@@ -457,7 +513,7 @@ return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
        Das ?lang=de laesst das Werkzeug auf Deutsch starten; von Haus aus
        startet es auf Englisch. -->
   <p class="werkzeug-start">
-    <a class="knopf" href="myth-optimizer.html?lang=de" target="_blank" rel="noopener">Werkzeug öffnen</a>
+    <a class="knopf" href="myth-optimizer.html?lang=de" target="_blank" rel="noopener noreferrer">Werkzeug öffnen</a>
     <span class="hinweis">
       Öffnet in einem neuen Tab. Eine einzige Datei, rund 552&nbsp;KB, ohne Installation und
       ohne Anmeldung – was man einträgt, bleibt im eigenen Browser.
@@ -505,7 +561,7 @@ return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
   </p>
 
   <figure>
-    <img src="diagramm-wechselzeitpunkt.svg" alt="Linie des optimalen Wechselzeitpunkts über der Startanzahl. Ab neun Versuchen verläuft sie konstant bei drei.">
+    <img src="diagramm-wechselzeitpunkt.svg" width="660" height="474" loading="lazy" decoding="async" alt="Linie des optimalen Wechselzeitpunkts über der Startanzahl. Ab neun Versuchen verläuft sie konstant bei drei.">
   </figure>
 
   <p class="ergebnis">
@@ -525,7 +581,7 @@ return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
 
   <p>
     Dass diese Art von Werkzeug gebraucht wird, sieht man nicht nur bei mir:
-    Auf <a href="https://nipperlug.com" rel="noopener">nipperlug.com</a> gibt es Planer,
+    Auf <a href="https://nipperlug.com" rel="noopener noreferrer">nipperlug.com</a> gibt es Planer,
     Datenbanken und Kalkulatoren derselben Art – öffentlich, gepflegt, mit echten Nutzern.
     Ich bin dort in der Community aktiv, und die Funktion „Compare Upgrades“ im dortigen
     Schadensrechner geht auf mein Konzept zurück: Sie sortiert mögliche Verbesserungen nach
@@ -555,6 +611,21 @@ return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
 
 </main>
 
+<!-- =====================================================================
+     DAS EINZIGE SKRIPT DIESER SEITE
+
+     Es laedt nichts nach, misst nichts und sendet nichts - es schaut nur,
+     in welche Richtung gescrollt wird. Auf schmalen Bildschirmen faehrt
+     die Ankerleiste beim Runterscrollen nach oben weg und beim
+     Hochscrollen wieder ein; sonst nimmt sie dauerhaft rund elf Prozent
+     des Telefonbildschirms weg.
+
+     Ohne Javascript passiert gar nichts: Die Klasse wird dann nie gesetzt
+     und die Leiste bleibt stehen wie vorher. Das Wegfahren selbst steht in
+     stil.css unter ".anker.weg" und gilt nur bis 620 Pixel Breite - auf
+     dem Desktop laeuft das Skript also ins Leere.
+     ===================================================================== -->
+<script src="leiste.js" defer></script>
 
 </body>
 </html>

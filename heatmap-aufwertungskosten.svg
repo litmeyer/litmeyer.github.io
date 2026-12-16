@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 500" width="620" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Erwartete Gesamtkosten für alle 121 Strategiekombinationen, günstigste Kombination 42.657 Alz">
-<rect width="620" height="500" fill="#ffffff"/>
-<text x="92" y="34" font-size="23" font-weight="600" fill="#15302f">Was kostet die Aufwertung im Schnitt?</text>
+<rect width="620" height="500" fill="#141a20"/>
+<text x="92" y="34" font-size="23" font-weight="600" fill="#f4f7f7">Was kostet die Aufwertung im Schnitt?</text>
 <rect x="92" y="388" width="32" height="32" fill="rgb(33,145,140)"><title>Erfolgsbooster ab 0, Safeguard ab 0: 118.430 Alz</title></rect>
 <rect x="92" y="355" width="32" height="32" fill="rgb(33,145,140)"><title>Erfolgsbooster ab 0, Safeguard ab 1: 118.195 Alz</title></rect>
 <rect x="92" y="322" width="32" height="32" fill="rgb(33,145,140)"><title>Erfolgsbooster ab 0, Safeguard ab 2: 118.538 Alz</title></rect>
@@ -122,53 +122,53 @@
 <rect x="422" y="124" width="32" height="32" fill="rgb(253,231,37)"><title>Erfolgsbooster ab nie, Safeguard ab 8: 43.171 Alz</title></rect>
 <rect x="422" y="91" width="32" height="32" fill="rgb(253,231,37)"><title>Erfolgsbooster ab nie, Safeguard ab 9: 42.657 Alz</title></rect>
 <rect x="422" y="58" width="32" height="32" fill="rgb(253,231,37)"><title>Erfolgsbooster ab nie, Safeguard ab nie: 49.648 Alz</title></rect>
-<text x="108" y="446" font-size="19" text-anchor="middle" fill="#5a6b6a">0</text>
-<text x="81" y="411" font-size="19" text-anchor="end" fill="#5a6b6a">0</text>
-<text x="141" y="446" font-size="19" text-anchor="middle" fill="#5a6b6a">1</text>
-<text x="81" y="378" font-size="19" text-anchor="end" fill="#5a6b6a">1</text>
-<text x="174" y="446" font-size="19" text-anchor="middle" fill="#5a6b6a">2</text>
-<text x="81" y="345" font-size="19" text-anchor="end" fill="#5a6b6a">2</text>
-<text x="207" y="446" font-size="19" text-anchor="middle" fill="#5a6b6a">3</text>
-<text x="81" y="312" font-size="19" text-anchor="end" fill="#5a6b6a">3</text>
-<text x="240" y="446" font-size="19" text-anchor="middle" fill="#5a6b6a">4</text>
-<text x="81" y="279" font-size="19" text-anchor="end" fill="#5a6b6a">4</text>
-<text x="273" y="446" font-size="19" text-anchor="middle" fill="#5a6b6a">5</text>
-<text x="81" y="246" font-size="19" text-anchor="end" fill="#5a6b6a">5</text>
-<text x="306" y="446" font-size="19" text-anchor="middle" fill="#5a6b6a">6</text>
-<text x="81" y="213" font-size="19" text-anchor="end" fill="#5a6b6a">6</text>
-<text x="339" y="446" font-size="19" text-anchor="middle" fill="#5a6b6a">7</text>
-<text x="81" y="180" font-size="19" text-anchor="end" fill="#5a6b6a">7</text>
-<text x="372" y="446" font-size="19" text-anchor="middle" fill="#5a6b6a">8</text>
-<text x="81" y="147" font-size="19" text-anchor="end" fill="#5a6b6a">8</text>
-<text x="405" y="446" font-size="19" text-anchor="middle" fill="#5a6b6a">9</text>
-<text x="81" y="114" font-size="19" text-anchor="end" fill="#5a6b6a">9</text>
-<text x="438" y="446" font-size="19" text-anchor="middle" fill="#5a6b6a">nie</text>
-<text x="81" y="81" font-size="19" text-anchor="end" fill="#5a6b6a">nie</text>
-<text x="273" y="480" font-size="20" text-anchor="middle" fill="#15302f">Erfolgsbooster ab Stufe</text>
-<text transform="translate(32 239) rotate(-90)" font-size="20" text-anchor="middle" fill="#15302f">Safeguard ab Stufe</text>
-<rect x="238" y="63" width="216" height="25" rx="4" fill="#ffffff" fill-opacity="0.93"/>
-<text x="447" y="80" font-size="19" font-weight="600" text-anchor="end" fill="#15302f">Optimum: 42.657 Alz</text>
-<rect x="421" y="90" width="34" height="34" fill="none" stroke="#ffffff" stroke-width="3"/>
-<rect x="421" y="90" width="34" height="34" fill="none" stroke="#15302f" stroke-width="2.5"/>
-<rect x="480" y="389.8" width="20" height="30.2" fill="rgb(253,231,37)" stroke="#ffffff" stroke-width="1"/>
-<rect x="480" y="359.7" width="20" height="30.2" fill="rgb(210,226,27)" stroke="#ffffff" stroke-width="1"/>
-<rect x="480" y="329.5" width="20" height="30.2" fill="rgb(166,219,53)" stroke="#ffffff" stroke-width="1"/>
-<rect x="480" y="299.3" width="20" height="30.2" fill="rgb(122,209,81)" stroke="#ffffff" stroke-width="1"/>
-<rect x="480" y="269.2" width="20" height="30.2" fill="rgb(85,198,103)" stroke="#ffffff" stroke-width="1"/>
-<rect x="480" y="239.0" width="20" height="30.2" fill="rgb(53,183,121)" stroke="#ffffff" stroke-width="1"/>
-<rect x="480" y="208.8" width="20" height="30.2" fill="rgb(38,167,132)" stroke="#ffffff" stroke-width="1"/>
-<rect x="480" y="178.7" width="20" height="30.2" fill="rgb(33,145,140)" stroke="#ffffff" stroke-width="1"/>
-<rect x="480" y="148.5" width="20" height="30.2" fill="rgb(42,120,142)" stroke="#ffffff" stroke-width="1"/>
-<rect x="480" y="118.3" width="20" height="30.2" fill="rgb(52,96,141)" stroke="#ffffff" stroke-width="1"/>
-<rect x="480" y="88.2" width="20" height="30.2" fill="rgb(64,67,135)" stroke="#ffffff" stroke-width="1"/>
-<rect x="480" y="58.0" width="20" height="30.2" fill="rgb(68,1,84)" stroke="#ffffff" stroke-width="1"/>
-<text x="509" y="395.8" font-size="19" fill="#5a6b6a">50</text>
-<text x="509" y="335.5" font-size="19" fill="#5a6b6a">70</text>
-<text x="509" y="275.2" font-size="19" fill="#5a6b6a">90</text>
-<text x="509" y="214.8" font-size="19" fill="#5a6b6a">110</text>
-<text x="509" y="154.5" font-size="19" fill="#5a6b6a">130</text>
-<text x="509" y="94.2" font-size="19" fill="#5a6b6a">150</text>
-<text x="509" y="70" font-size="19" fill="#5a6b6a">teuer</text>
-<text x="509" y="420" font-size="19" fill="#5a6b6a">günstig</text>
-<text x="480" y="446" font-size="19" fill="#5a6b6a">Tsd. Alz</text>
+<text x="108" y="446" font-size="19" text-anchor="middle" fill="#8a9aa0">0</text>
+<text x="81" y="411" font-size="19" text-anchor="end" fill="#8a9aa0">0</text>
+<text x="141" y="446" font-size="19" text-anchor="middle" fill="#8a9aa0">1</text>
+<text x="81" y="378" font-size="19" text-anchor="end" fill="#8a9aa0">1</text>
+<text x="174" y="446" font-size="19" text-anchor="middle" fill="#8a9aa0">2</text>
+<text x="81" y="345" font-size="19" text-anchor="end" fill="#8a9aa0">2</text>
+<text x="207" y="446" font-size="19" text-anchor="middle" fill="#8a9aa0">3</text>
+<text x="81" y="312" font-size="19" text-anchor="end" fill="#8a9aa0">3</text>
+<text x="240" y="446" font-size="19" text-anchor="middle" fill="#8a9aa0">4</text>
+<text x="81" y="279" font-size="19" text-anchor="end" fill="#8a9aa0">4</text>
+<text x="273" y="446" font-size="19" text-anchor="middle" fill="#8a9aa0">5</text>
+<text x="81" y="246" font-size="19" text-anchor="end" fill="#8a9aa0">5</text>
+<text x="306" y="446" font-size="19" text-anchor="middle" fill="#8a9aa0">6</text>
+<text x="81" y="213" font-size="19" text-anchor="end" fill="#8a9aa0">6</text>
+<text x="339" y="446" font-size="19" text-anchor="middle" fill="#8a9aa0">7</text>
+<text x="81" y="180" font-size="19" text-anchor="end" fill="#8a9aa0">7</text>
+<text x="372" y="446" font-size="19" text-anchor="middle" fill="#8a9aa0">8</text>
+<text x="81" y="147" font-size="19" text-anchor="end" fill="#8a9aa0">8</text>
+<text x="405" y="446" font-size="19" text-anchor="middle" fill="#8a9aa0">9</text>
+<text x="81" y="114" font-size="19" text-anchor="end" fill="#8a9aa0">9</text>
+<text x="438" y="446" font-size="19" text-anchor="middle" fill="#8a9aa0">nie</text>
+<text x="81" y="81" font-size="19" text-anchor="end" fill="#8a9aa0">nie</text>
+<text x="273" y="480" font-size="20" text-anchor="middle" fill="#f4f7f7">Erfolgsbooster ab Stufe</text>
+<text transform="translate(32 239) rotate(-90)" font-size="20" text-anchor="middle" fill="#f4f7f7">Safeguard ab Stufe</text>
+<rect x="238" y="63" width="216" height="25" rx="4" fill="#141a20" fill-opacity="0.93"/>
+<text x="447" y="80" font-size="19" font-weight="600" text-anchor="end" fill="#f4f7f7">Optimum: 42.657 Alz</text>
+<rect x="421" y="90" width="34" height="34" fill="none" stroke="#f4f7f7" stroke-width="3"/>
+<rect x="421" y="90" width="34" height="34" fill="none" stroke="#f4f7f7" stroke-width="2.5"/>
+<rect x="480" y="389.8" width="20" height="30.2" fill="rgb(253,231,37)" stroke="#141a20" stroke-width="1"/>
+<rect x="480" y="359.7" width="20" height="30.2" fill="rgb(210,226,27)" stroke="#141a20" stroke-width="1"/>
+<rect x="480" y="329.5" width="20" height="30.2" fill="rgb(166,219,53)" stroke="#141a20" stroke-width="1"/>
+<rect x="480" y="299.3" width="20" height="30.2" fill="rgb(122,209,81)" stroke="#141a20" stroke-width="1"/>
+<rect x="480" y="269.2" width="20" height="30.2" fill="rgb(85,198,103)" stroke="#141a20" stroke-width="1"/>
+<rect x="480" y="239.0" width="20" height="30.2" fill="rgb(53,183,121)" stroke="#141a20" stroke-width="1"/>
+<rect x="480" y="208.8" width="20" height="30.2" fill="rgb(38,167,132)" stroke="#141a20" stroke-width="1"/>
+<rect x="480" y="178.7" width="20" height="30.2" fill="rgb(33,145,140)" stroke="#141a20" stroke-width="1"/>
+<rect x="480" y="148.5" width="20" height="30.2" fill="rgb(42,120,142)" stroke="#141a20" stroke-width="1"/>
+<rect x="480" y="118.3" width="20" height="30.2" fill="rgb(52,96,141)" stroke="#141a20" stroke-width="1"/>
+<rect x="480" y="88.2" width="20" height="30.2" fill="rgb(64,67,135)" stroke="#141a20" stroke-width="1"/>
+<rect x="480" y="58.0" width="20" height="30.2" fill="rgb(68,1,84)" stroke="#141a20" stroke-width="1"/>
+<text x="509" y="395.8" font-size="19" fill="#8a9aa0">50</text>
+<text x="509" y="335.5" font-size="19" fill="#8a9aa0">70</text>
+<text x="509" y="275.2" font-size="19" fill="#8a9aa0">90</text>
+<text x="509" y="214.8" font-size="19" fill="#8a9aa0">110</text>
+<text x="509" y="154.5" font-size="19" fill="#8a9aa0">130</text>
+<text x="509" y="94.2" font-size="19" fill="#8a9aa0">150</text>
+<text x="509" y="70" font-size="19" fill="#8a9aa0">teuer</text>
+<text x="509" y="420" font-size="19" fill="#8a9aa0">günstig</text>
+<text x="480" y="446" font-size="19" fill="#8a9aa0">Tsd. Alz</text>
 </svg>

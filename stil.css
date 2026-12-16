@@ -3,9 +3,22 @@
    Am 15.12.2026 aus sechs Entwuerfen gewaehlt: dunkler Grund, grosse
    Ergebniszahlen, breites Diagramm-Layout, ruhiger Lesefluss.
 
-   Aufbau: oben die gemeinsame Grundlage mit hellen Farben, weiter
-   unten unter "Abweichungen Entwurf F" die dunklen Farben, die sie
-   ueberschreiben. Wer die Seite heller haben will, aendert dort.
+   Aufbau: ein Selektor, eine Regel. Das gewaehlte dunkle Design ist von
+   Grund auf eingestellt - es gibt kein helles Design mehr, das weiter
+   unten wieder ueberschrieben wuerde. Wer eine Farbe aendern will,
+   aendert sie im :root direkt darunter, und zwar genau einmal. Alle
+   @media-Bloecke stehen gesammelt ganz am Ende.
+
+   Vorher war die Datei zweigeteilt: oben ein helles Design, unten ein
+   Abschnitt "Abweichungen Entwurf F", der es in jeder seiner 31 Regeln
+   wieder ueberschrieb. Das war die Ursache mindestens eines Fehlers -
+   "figure img" trug noch eine helle Karte mit dem Kommentar "die
+   Diagramme haben weissen Grund", lange nachdem die Diagramme dunkel
+   waren. Ausserdem standen die Entwurfsregeln HINTER den Medienabfragen
+   und haben sie geschlagen: ein Teil der Anpassungen fuer schmale
+   Bildschirme war wirkungslos. Die wirken jetzt wieder. Die vier
+   wirkungslosen Zeilen im @media print wurden dagegen entfernt - der
+   Ausdruck soll aussehen wie der Bildschirm.
 
    Die fuenf nicht gewaehlten Entwuerfe liegen nicht mehr hier, sondern
    lokal in ..\website-entwuerfe\ - ausserhalb des Ordners, der ins
@@ -18,37 +31,45 @@
    Analysewerkzeuge, nichts Eingebettetes - es wird nichts an
    Dritte uebertragen.
 
-   Zum Anpassen: Die Farben stehen unten als Variablen. Alles
-   andere laesst sich gefahrlos ignorieren.
+   Zum Anpassen: Die Farben stehen gleich hier unten als Variablen.
+   Alles andere laesst sich gefahrlos ignorieren.
    --------------------------------------------------------------- */
 
 :root {
-  --tuerkis:     #1a8f8a;   /* Akzentfarbe, wie im Lebenslauf */
-  --tuerkis-tief:#12706c;
-  --tinte:       #15302f;   /* Ueberschriften */
-  --text:        #2c3d3c;   /* Fliesstext */
-  --gedaempft:   #5a6b6a;   /* Nebensaechliches */
-  --linie:       #dde6e5;
-  --flaeche:     #f4f8f7;
-  --weiss:       #ffffff;
+  --akzent: #e8b55a;        /* warmes Gold, einziger Akzent */
+  --akzent-hell: #f3c877;
+  --tinte: #f4f7f7;
+  --text: #bfccd0;
+  --gedaempft: #8a9aa0;
+  --linie: #2b343b;
+  --flaeche: #1a2128;
+  --grund: #10151a;         /* Seitengrund */
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* --- aus C: ruhigerer Lesefluss --- */
 
 body {
   margin: 0;
-  background: var(--weiss);
+  background: var(--grund);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 17px;
-  line-height: 1.68;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
 
+/* --- aus E: schmalere Textspalte, Zahlen gross, Diagramme breit --- */
+
 .spalte {
-  max-width: 760px;
+  max-width: 680px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -56,15 +77,15 @@ body {
 /* ---------- Einstieg ---------- */
 
 .einstieg {
-  background: var(--flaeche);
-  border-bottom: 1px solid var(--linie);
-  padding: 76px 0 60px;
-  margin-bottom: 64px;
+  background: none;
+  border-bottom: none;
+  padding: 64px 0 28px;
+  margin-bottom: 0;
 }
 
 h1 {
   margin: 0 0 20px;
-  font-size: 2.45rem;
+  font-size: 2.1rem;
   line-height: 1.16;
   letter-spacing: -0.02em;
   color: var(--tinte);
@@ -72,7 +93,7 @@ h1 {
 
 .lead {
   margin: 0 0 24px;
-  font-size: 1.16rem;
+  font-size: 1.06rem;
   line-height: 1.6;
   color: var(--text);
   max-width: 62ch;
@@ -82,21 +103,30 @@ h1 {
   margin: 0;
   font-size: 0.94rem;
   color: var(--gedaempft);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
 /* ---------- Abschnitte ---------- */
 
 section {
-  margin-bottom: 72px;
+  margin-bottom: 84px;
 }
+
+/* --- aus D: Monospace-Marke und harte Kanten --- */
 
 .kicker {
   margin: 0 0 6px;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--tuerkis);
+  color: var(--akzent);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  display: inline-block;
+  padding: 3px 8px;
+  margin-bottom: 12px;
 }
 
 h2 {
@@ -113,83 +143,112 @@ h3 {
   color: var(--tinte);
 }
 
-p { margin: 0 0 18px; max-width: 68ch; }
+p {
+  margin: 0 0 18px;
+  max-width: 60ch;
+}
 
-strong { color: var(--tinte); }
-
-/* Die Ausgangsfrage jedes Beispiels */
-.frage {
-  border-left: 3px solid var(--tuerkis);
-  padding: 2px 0 2px 20px;
-  font-size: 1.05rem;
+strong {
   color: var(--tinte);
 }
 
+/* Die Ausgangsfrage jedes Beispiels */
+
+.frage {
+  border-left: none;
+  padding: 0;
+  font-size: 1.1rem;
+  color: var(--tinte);
+  line-height: 1.6;
+}
+
 /* Der Entwicklungsverlauf im Hauptstueck */
+
 .verlauf {
   background: var(--flaeche);
   border-radius: 6px;
   padding: 20px 24px;
   max-width: none;
+  border: 1px solid var(--linie);
 }
 
 /* ---------- Kurzfassung ganz oben ----------
    Die vier Ergebnisse, bevor irgendetwas erklaert wird. Jeder Eintrag
    springt in den zugehoerigen Abschnitt. */
 
-.ueberblick { margin-bottom: 64px; }
+.ueberblick {
+  margin-bottom: 72px;
+  padding: 0 0 8px;
+}
 
 .ergebnisse {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--linie);
+  border-top: 2px solid var(--akzent);
 }
 
-.ergebnisse li { border-bottom: 1px solid var(--linie); }
+.ergebnisse li {
+  border-bottom: 1px solid var(--linie);
+}
 
 .ergebnisse a {
   display: flex;
   align-items: baseline;
-  gap: 18px;
-  padding: 14px 0;
+  gap: 24px;
+  padding: 22px 0;
   text-decoration: none;
   color: inherit;
 }
 
-.ergebnisse a:hover .satz { color: var(--tuerkis-tief); }
+.ergebnisse a:hover .satz {
+  color: var(--akzent-hell);
+}
 
 .zahl {
   flex: 0 0 auto;
-  min-width: 5.4em;
-  font-size: 1.5rem;
+  min-width: 4.6em;
+  font-size: clamp(2.4rem, 7vw, 3.4rem);
   font-weight: 700;
   line-height: 1.15;
-  color: var(--tinte);
+  color: var(--akzent);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
 }
 
-.zahl .mal { font-size: 0.62em; font-weight: 600; }
+.zahl .mal {
+  font-size: 0.5em;
+  font-weight: 600;
+}
 
 .zahl .von {
   display: block;
-  font-size: 0.4em;
+  font-size: 0.26em;
   font-weight: 400;
   color: var(--gedaempft);
+  letter-spacing: 0;
 }
 
-.satz { font-size: 0.96rem; color: var(--text); }
+.satz {
+  font-size: 1.02rem;
+  color: var(--tinte);
+}
 
 /* ---------- Die Antwort eines Abschnitts ----------
    Gegenstueck zur Frage, aber bewusst andere Form: Linie oben statt
    Linie links, damit die beiden nicht wie dasselbe Element aussehen. */
 
 .ergebnis {
-  margin-top: 28px;
+  margin-top: 32px;
   padding-top: 18px;
-  border-top: 2px solid var(--tuerkis);
-  font-size: 1.05rem;
+  border-top: none;
+  font-size: 1.12rem;
   color: var(--tinte);
+  padding: 20px 24px;
+  background: var(--flaeche);
+  border-left: 3px solid var(--akzent);
+  border-radius: 4px;
+  max-width: none;
 }
 
 /* ---------- Tabelle der Qualitaetsstufen ---------- */
@@ -229,9 +288,12 @@ strong { color: var(--tinte); }
 }
 
 .stufen th:first-child,
-.stufen td:first-child { text-align: left; }
+.stufen td:first-child {
+  text-align: left;
+}
 
 /* Die Zeile, auf die das Ergebnis hinauslaeuft */
+
 .stufen .hervor td {
   font-weight: 700;
   color: var(--tinte);
@@ -240,6 +302,16 @@ strong { color: var(--tinte); }
 
 /* ---------- Diagramme ---------- */
 
+/* Die Diagramme brachen frueher aus der Spalte aus und wurden bis zu 1040
+   Pixel breit - breiter als alles andere auf der Seite. Auf dem Desktop
+   wirkten sie dadurch ueberdimensioniert. Jetzt reichen sie genau von der
+   linken bis zur rechten Kante der Ankerleiste, also ueber die volle
+   Spaltenbreite. Der Fliesstext bleibt schmaler als sie: lange Zeilen
+   liest niemand gern, Diagramme dagegen gewinnen durch Breite.
+
+   Dass beide Kanten zusammenfallen, ist kein Zufall und auch nicht von
+   Hand eingestellt - section und .spalte haben denselben Inhaltskasten.
+   Wer .spalte aendert, zieht die Diagramme automatisch mit. */
 figure {
   margin: 30px 0;
 }
@@ -247,25 +319,40 @@ figure {
 /* Bildunterschrift. Mit der Klasse "davor" steht sie ueber dem Bild -
    so gewuenscht bei der Heatmap, damit man vor dem Hinsehen weiss,
    worauf man schaut. */
+
 figcaption.davor {
   margin-top: 0;
   margin-bottom: 12px;
 }
 
+/* Die Unterschrift bleibt schmaler als das Bild - 60 Zeichen lesen sich
+   besser als 90 - steht aber an derselben linken Kante wie Bild,
+   Fliesstext und Ankerleiste. Mittig zentriert war sie, solange das Bild
+   deutlich breiter war als sie; seit beide fast gleich breit sind, sah
+   das nur noch eingerueckt aus. */
 figcaption {
   margin-top: 10px;
   font-size: 0.88rem;
   line-height: 1.55;
   color: var(--gedaempft);
+  max-width: 60ch;
+  margin-left: 0;
+  margin-right: auto;
 }
+
+/* Die Diagramme bringen ihren eigenen Grund mit (#141a20) und sitzen damit
+   als leicht hellere Karte auf der Seite (#10151a). Die frueher noetige
+   helle Karte faellt weg - die gab es nur, solange die Bilder noch die
+   helle Fassung waren. */
 
 figure img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--linie);
-  border-radius: 6px;
-  background: var(--weiss);
+  border: none;
+  border-radius: 8px;
+  background: none;
+  padding: 0;
 }
 
 /* ---------- Knopf zum Werkzeug ----------
@@ -284,8 +371,8 @@ figure img {
 a.knopf {
   display: inline-block;
   padding: 13px 24px;
-  background: var(--tuerkis-tief);
-  color: var(--weiss);
+  background: var(--akzent-hell);
+  color: var(--grund);
   border-radius: 6px;
   font-size: 1rem;
   font-weight: 600;
@@ -295,12 +382,12 @@ a.knopf {
 a.knopf:hover,
 a.knopf:focus-visible {
   background: var(--tinte);
-  color: var(--weiss);
+  color: var(--grund);
   text-decoration: none;
 }
 
 a.knopf:focus-visible {
-  outline: 2px solid var(--tuerkis);
+  outline: 2px solid var(--akzent);
   outline-offset: 3px;
 }
 
@@ -318,25 +405,29 @@ pre {
   margin: 26px 0;
   padding: 18px 20px;
   overflow-x: auto;
-  background: var(--tinte);
+  background: #080c10;
   border-radius: 6px;
+  border: 1px solid var(--linie);
 }
 
 code {
   font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
   font-size: 0.85rem;
   line-height: 1.6;
-  color: #cfe3e1;
+  color: #e2cf9e;
   white-space: pre;
 }
 
 /* ---------- Links ---------- */
 
 a {
-  color: var(--tuerkis-tief);
+  color: var(--akzent-hell);
   text-underline-offset: 2px;
 }
-a:hover { color: var(--tinte); }
+
+a:hover {
+  color: var(--tinte);
+}
 
 /* ---------- Persoenlich und Kontakt ---------- */
 
@@ -365,16 +456,21 @@ a:hover { color: var(--tinte); }
   font-size: 0.82rem;
 }
 
-
 /* ---------- Ankerleiste ---------- */
 
 /* Bleibt beim Scrollen oben stehen. Hoehe: rund 52 px - davon haengt
    das scroll-margin-top der Abschnitte ab (siehe unten). */
+
+/* --- dunkelspezifisch --- */
+
+/* Deckend, NICHT durchscheinend: eine halbtransparente Leiste ohne
+   backdrop-filter liess den Text darunter durchscheinen. */
+
 .anker {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--weiss);
+  background: var(--grund);
   border-bottom: 1px solid var(--linie);
 }
 
@@ -411,11 +507,12 @@ a:hover { color: var(--tinte); }
   white-space: nowrap;
   padding: 4px 0;
   border-bottom: 2px solid transparent;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
 .anker-liste a:hover {
-  color: var(--tuerkis-tief);
-  border-bottom-color: var(--tuerkis);
+  color: var(--akzent-hell);
+  border-bottom-color: var(--akzent);
 }
 
 /* Der zuletzt angeklickte Eintrag bleibt markiert.
@@ -423,53 +520,161 @@ a:hover { color: var(--tinte); }
    damit wird der Abschnitt zu ":target", und :has() faerbt den passenden
    Eintrag in der Leiste ein.
    Neuer Eintrag in der Leiste: hier eine Zeile nach demselben Muster. */
+
 body:has(#absicherung:target) .anker-liste a[href="#absicherung"],
 body:has(#mindestkosten:target) .anker-liste a[href="#mindestkosten"],
 body:has(#wechsel:target) .anker-liste a[href="#wechsel"],
 body:has(#werkzeug:target) .anker-liste a[href="#werkzeug"],
 body:has(#kontakt:target) .anker-liste a[href="#kontakt"] {
-  color: var(--tuerkis-tief);
-  border-bottom-color: var(--tuerkis);
+  color: var(--akzent-hell);
+  border-bottom-color: var(--akzent);
 }
 
 /* Sprungziele nicht unter die Leiste rutschen lassen */
+
 :target,
 section[id],
 header[id] {
   scroll-margin-top: 68px;
 }
 
-/* Weiches Scrollen, aber nicht gegen den Willen des Nutzers */
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
-
 /* Sichtbarer Fokus fuer Tastaturbedienung */
+
 a:focus-visible {
-  outline: 2px solid var(--tuerkis);
+  outline: 2px solid var(--akzent);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+
+/* ---------- Medienabfragen ----------
+   Stehen gesammelt am Ende, damit sie die Grundregeln sicher
+   ueberschreiben und die Reihenfolge nichts mehr verbirgt. */
+
+/* Weiches Scrollen, aber nicht gegen den Willen des Nutzers */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Wer im Betriebssystem weniger Bewegung eingestellt hat, bekommt die
+     Leiste ohne Fahrt - sie ist dann einfach da oder nicht. */
+  .anker {
+    transition: transform 0.25s ease;
+  }
 }
 
 /* ---------- Schmale Bildschirme ---------- */
 
 @media (max-width: 620px) {
-  body { font-size: 16px; }
-  .einstieg { padding: 52px 0 42px; margin-bottom: 48px; }
-  h1 { font-size: 1.95rem; }
-  h2 { font-size: 1.36rem; }
-  .lead { font-size: 1.06rem; }
-  section { margin-bottom: 56px; }
-  .verlauf { padding: 16px 18px; }
-  .ergebnisse a { flex-direction: column; gap: 2px; }
-  .zahl { min-width: 0; font-size: 1.4rem; }
-  .anker-name { display: none; }          /* Platz fuer die Eintraege */
-  .anker-zeile { height: 48px; justify-content: stretch; }
-  .anker-liste { flex: 1; justify-content: space-between; }
-  .anker-liste a { font-size: 0.82rem; }
-  section[id], header[id] { scroll-margin-top: 60px; }
-}
+  body {
+    font-size: 16px;
+  }
 
+  .einstieg {
+    padding: 52px 0 42px;
+    margin-bottom: 48px;
+  }
+
+  h1 {
+    font-size: 1.95rem;
+  }
+
+  h2 {
+    font-size: 1.36rem;
+  }
+
+  .lead {
+    font-size: 1.06rem;
+  }
+
+  section {
+    margin-bottom: 56px;
+  }
+
+  .verlauf {
+    padding: 16px 18px;
+  }
+
+  .ergebnisse a {
+    flex-direction: column;
+    gap: 2px;
+    padding: 18px 0;
+  }
+
+  .zahl {
+    min-width: 0;
+    font-size: clamp(2.2rem, 12vw, 3rem);
+  }
+
+  .anker-name {
+    display: none;
+  }
+
+  /* Platz fuer die Eintraege */
+  .anker-zeile {
+    height: 48px;
+    justify-content: stretch;
+  }
+
+  .anker-liste {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .anker-liste a {
+    font-size: 0.82rem;
+  }
+
+  section[id], header[id] {
+    scroll-margin-top: 60px;
+  }
+
+  /* Randlos ueber die ganze Breite. Das Verschieben stand frueher in der
+     Grundregel und wurde hier nur mitbenutzt; seit die Diagramme auf dem
+     Desktop in der Spalte stehen, muss es hier stehen. */
+  figure {
+    width: 100vw;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  figure img {
+    border-radius: 0;
+  }
+
+  /* Die Figur geht hier randlos ueber die volle Breite - die Unterschrift
+     darf das nicht, sonst klebt ihr Text am Bildschirmrand (gemessen: von
+     0 bis 374 bei 375 Pixel Breite). Dasselbe Polster wie der Fliesstext. */
+  figcaption {
+    padding: 0 24px;
+  }
+
+  .ergebnis {
+    padding: 16px 18px;
+  }
+
+  /* Die laengste Codezeile ist 67 Zeichen lang und braucht damit rund 533
+     Pixel; auf dem Telefon sind 327 da. Mit seitlichem Schieben fehlt bei
+     JEDER Zeile das Ende, der Block sieht abgeschnitten aus. Deshalb hier
+     umbrechen statt schieben - die Einrueckung bleibt erhalten. Kleiner
+     setzen hilft nicht: damit 67 Zeichen passen, braeuchte es acht Pixel
+     Schriftgroesse. */
+  pre, pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Die Mailadresse ist auf dieser Seite der einzige Knopf, den jemand
+     wirklich drueckt. Als blosse Textzeile ist sie 25 Pixel hoch; mit dem
+     Polster werden daraus 45, ohne dass sie anders aussieht - der
+     Unterstrich bleibt am Wort. */
+  .kontakt p:first-of-type a {
+    display: inline-block;
+    padding: 10px 0;
+  }
+}
 
 /* ---------- Sehr schmale Bildschirme: Leiste bricht um ----------
    Unterhalb dieser Breite passen die fuenf Eintraege nicht mehr in eine Reihe.
@@ -480,166 +685,98 @@ a:focus-visible {
    Die Spaltenzahl gehoert zur Anzahl der Eintraege: bei vier Eintraegen
    waeren zwei Spalten richtig (2 + 2), bei fuenf oder sechs drei. Wer
    einen Eintrag ergaenzt oder streicht, passt die naechste Zeile an. */
+
 @media (max-width: 520px) {
+  /* Fuenf Beschriftungen passen auf einem Telefon in keine Zeile: zusammen
+     347 Pixel breit (ohne Monospace 322) bei 343 Pixel Platz, auf 360er
+     Geraeten noch weniger. Im Browser nachgemessen, nicht geschaetzt.
+     Also zwei Zeilen - aber bewusst gesetzte: sechs Spalten, jeder Eintrag
+     ueber zwei davon, und der vierte faengt eine Spalte eingerueckt an.
+     Damit steht die zweite Zeile mittig unter der ersten statt linksbuendig
+     mit einer Luecke rechts, die wie ein Versehen aussieht. */
   .anker-zeile {
     height: auto;
-    padding: 8px 16px;                    /* schmalerer Rand nur fuer die Leiste */
+    padding: 4px 16px;   /* schmalerer Rand nur fuer die Leiste */
   }
+
+  /* Beim Runterscrollen faehrt die Leiste nach oben weg, beim Hochscrollen
+     kommt sie zurueck. Umgeschaltet wird die Klasse vom Skript am Ende von
+     index.html; ohne Javascript wird sie nie gesetzt und die Leiste bleibt
+     einfach stehen wie vorher. Deshalb steht hier nur der Zielzustand. */
+  .anker.weg {
+    transform: translateY(-100%);
+  }
+
   .anker-liste {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 2px clamp(6px, 2.5vw, 14px);
     width: 100%;
   }
+
   /* Eintrag mittig in seiner Spalte, aber der Unterstrich soll nur so
      breit sein wie das Wort - deshalb inline-block statt block. */
-  .anker-liste li { text-align: center; }
-  .anker-liste a { display: inline-block; }
+  .anker-liste li {
+    text-align: center;
+    grid-column: span 2;
+  }
+
+  .anker-liste li:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
   /* Die Schrift schrumpft mit dem Fenster, damit auch das laengste Wort
      ("Mindestkosten") auf 320 px noch in seine Spalte passt. Ohne das
-     laeuft die Leiste ueber und bekaeme eine eigene Scrollbar. */
-  .anker-liste a { font-size: clamp(0.74rem, 3.3vw, 0.82rem); }
-  section[id], header[id] { scroll-margin-top: 94px; }
+     laeuft die Leiste ueber und bekaeme eine eigene Scrollbar.
+
+     Das Polster macht aus 32 Pixel hohen Tippzielen 40 hohe - einen
+     Daumen trifft man damit deutlich sicherer. Der Balken waechst davon
+     kaum, weil der Rand aussen von 8 auf 4 Pixel zurueckgeht. */
+  .anker-liste a {
+    display: inline-block;
+    font-size: clamp(0.74rem, 3.3vw, 0.82rem);
+    padding: 8px 6px;
+  }
+
+  section[id], header[id] {
+    scroll-margin-top: 102px;
+  }
 }
 
+
 /* ---------- Druck ---------- */
+
+/* Der Ausdruck soll aussehen wie der Bildschirm - ein Recruiter druckt die
+   Seite womoeglich aus, um sie einer Fachperson zu geben, und dann duerfen
+   sich beide Fassungen nicht unterscheiden.
+
+   Browser drucken Hintergruende von Haus aus nicht; ohne die folgende Regel
+   stuende der helle Fliesstext auf weissem Papier. print-color-adjust: exact
+   hebt das auf. Nachgemessen mit --print-to-pdf: der dunkle Grund kommt im
+   PDF an. Die Eigenschaft vererbt sich, html genuegt also fuer alles.
+
+   Eine eigene helle Fassung der Diagramme gibt es bewusst nicht: weder eine
+   @media print im SVG noch <picture media="print"> greift beim Drucken,
+   beides ausprobiert und im PDF nachgesehen. Die Bilder bringen ihren Grund
+   als Bildinhalt mit und werden deshalb immer so gedruckt, wie sie sind. */
 
 @media print {
   /* Leiste wird mitgedruckt, aber nicht klebend - sonst stuende sie
      auf jeder Seite erneut. */
-  .anker { position: static; }
-  .einstieg { background: none; padding-top: 0; }
-  pre { background: none; border: 1px solid var(--linie); }
-  code { color: var(--text); }
-  section { page-break-inside: avoid; }
-}
-
-
-/* ---------- Abweichungen Entwurf F ---------- */
-
-:root {
-  --tuerkis:     #e8b55a;   /* warmes Gold, einziger Akzent */
-  --tuerkis-tief:#f3c877;
-  --tinte:       #f4f7f7;
-  --text:        #bfccd0;
-  --gedaempft:   #8a9aa0;
-  --linie:       #2b343b;
-  --flaeche:     #1a2128;
-  --weiss:       #10151a;
-}
-
-/* --- aus C: ruhigerer Lesefluss --- */
-body { line-height: 1.75; }
-section { margin-bottom: 84px; }
-
-/* --- aus E: schmalere Textspalte, Zahlen gross, Diagramme breit --- */
-.spalte { max-width: 680px; }
-p { max-width: 60ch; }
-
-.einstieg {
-  background: none;
-  border-bottom: none;
-  padding: 64px 0 28px;
-  margin-bottom: 0;
-}
-h1 { font-size: 2.1rem; }
-.lead { font-size: 1.06rem; }
-
-.ueberblick { padding: 0 0 8px; margin-bottom: 72px; }
-.ergebnisse { border-top: 2px solid var(--tuerkis); }
-.ergebnisse a { align-items: baseline; gap: 24px; padding: 22px 0; }
-
-.zahl {
-  min-width: 4.6em;
-  font-size: clamp(2.4rem, 7vw, 3.4rem);
-  letter-spacing: -0.03em;
-  color: var(--tuerkis);
-}
-.zahl .mal { font-size: 0.5em; }
-.zahl .von { font-size: 0.26em; letter-spacing: 0; }
-.satz { font-size: 1.02rem; color: var(--tinte); }
-
-figure {
-  width: min(1040px, calc(100vw - 48px));
-  margin-left: 50%;
-  transform: translateX(-50%);
-}
-figcaption { max-width: 60ch; margin-left: auto; margin-right: auto; }
-
-.frage { border-left: none; padding: 0; font-size: 1.1rem; line-height: 1.6; }
-
-.ergebnis {
-  margin-top: 32px;
-  padding: 20px 24px;
-  border-top: none;
-  background: var(--flaeche);
-  border-left: 3px solid var(--tuerkis);
-  border-radius: 4px;
-  font-size: 1.12rem;
-  max-width: none;
-}
-
-/* --- aus D: Monospace-Marke und harte Kanten --- */
-.kicker {
-  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  color: var(--tuerkis);
-  background: var(--flaeche);
-  border: 1px solid var(--linie);
-  display: inline-block;
-  padding: 3px 8px;
-  margin-bottom: 12px;
-}
-.name { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
-.anker-liste a { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
-
-/* --- dunkelspezifisch --- */
-
-/* Deckend, NICHT durchscheinend: eine halbtransparente Leiste ohne
-   backdrop-filter liess den Text darunter durchscheinen. */
-.anker { background: var(--weiss); }
-
-/* Die vier Diagramme haben weissen Grund. Sie bekommen eine helle
-   Karte, damit der Kontrast gewollt wirkt statt wie ein Versehen. */
-figure img {
-  border: none;
-  border-radius: 8px;
-  padding: 16px;
-  background: #f6f9f9;
-}
-
-.verlauf { background: var(--flaeche); border: 1px solid var(--linie); }
-pre { background: #080c10; border: 1px solid var(--linie); }
-code { color: #e2cf9e; }
-a { color: var(--tuerkis-tief); }
-a:hover { color: var(--tinte); }
-strong { color: var(--tinte); }
-.stufen .hervor td { background: var(--flaeche); }
-
-/* Im Druck auf helle Farben zurueck. Ohne das steht der Fliesstext
-   auf weissem Papier bei 1,7:1 - Browser drucken Hintergruende nicht. */
-@media print {
-  :root {
-    --tuerkis:     #8a6a1f;
-    --tuerkis-tief:#6d5318;
-    --tinte:       #10201f;
-    --text:        #2c3d3c;
-    --gedaempft:   #5a6b6a;
-    --linie:       #cfd9d9;
-    --flaeche:     #f3f6f5;
-    --weiss:       #ffffff;
+  .anker {
+    position: static;
   }
-  body { background: #ffffff; color: var(--text); }
-  .kicker { background: none; }
-  figure img { background: none; padding: 0; border: 1px solid var(--linie); }
-  code { color: var(--text); }
-}
 
-@media (max-width: 620px) {
-  .zahl { min-width: 0; font-size: clamp(2.2rem, 12vw, 3rem); }
-  .ergebnisse a { gap: 2px; padding: 18px 0; }
-  figure { width: 100vw; }
-  figure img { border-radius: 0; padding: 12px; }
-  .ergebnis { padding: 16px 18px; }
+  .einstieg {
+    padding-top: 0;
+  }
+
+  section {
+    page-break-inside: avoid;
+  }
+
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
