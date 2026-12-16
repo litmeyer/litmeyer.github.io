@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 586" width="700" height="586" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" role="img" aria-label="Schaden über dem Budget an Wiedergeburten, eine Kurve je Zielrang. Die Kurven kreuzen sich: das beste Ergebnis liefert nacheinander Angelus, Archangel, Raphael, Uriel und ab 823 Wiedergeburten Michael. Welcher Rang der beste ist, hängt also vom Budget ab.">
-<rect width="700" height="586" fill="#141a20"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 508" width="700" height="508" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" role="img" aria-label="Schaden über dem Budget an Wiedergeburten, eine Kurve je Zielrang. Die Kurven kreuzen sich: das beste Ergebnis liefert nacheinander Angelus, Archangel, Raphael, Uriel und ab 823 Wiedergeburten Michael. Welcher Rang der beste ist, hängt also vom Budget ab.">
+<rect width="700" height="508" fill="#141a20"/>
 <text x="36" y="36" font-size="27" font-weight="600" fill="#f4f7f7">Welcher Rang bringt den meisten Schaden?</text>
 <text x="36" y="68" font-size="21" fill="#8a9aa0">Bei null angefangen, alle Nodes leer</text>
 <line x1="36" y1="94" x2="60" y2="94" stroke="#18dc49" stroke-width="3.6" stroke-linecap="round"/>
@@ -49,8 +49,5 @@
 <text x="78" y="410" font-size="21" text-anchor="middle" fill="#8a9aa0" font-weight="400">0</text>
 <text x="664" y="410" font-size="21" text-anchor="middle" fill="#8a9aa0" font-weight="400">1.200</text>
 <text x="371" y="448" font-size="23" text-anchor="middle" fill="#f4f7f7">eingesetzte Wiedergeburten</text>
-<text x="36" y="486" font-size="21" fill="#8a9aa0">Senkrecht: erreichbarer Schaden in Tausend. Golden gestrichelt</text>
-<text x="36" y="512" font-size="21" fill="#8a9aa0">ist jeweils der Rang, der bei diesem Budget das beste Ergebnis</text>
-<text x="36" y="538" font-size="21" fill="#8a9aa0">liefert; die stärker gesetzten Zahlen sind die Wechsel.</text>
-<text x="36" y="564" font-size="21" fill="#8a9aa0">Angenommen ist optimales Rollen ab dem erreichten Rang.</text>
+<text x="36" y="486" font-size="21" fill="#8a9aa0">Angenommen ist optimales Rollen ab dem erreichten Rang.</text>
 </svg>

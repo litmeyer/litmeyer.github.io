@@ -216,7 +216,8 @@
       <strong>So liest man das Bild:</strong> Jedes Feld ist eine der 121 Strategien – waagerecht,
       ab welcher Stufe ein Erfolgsbooster eingesetzt wird, senkrecht dasselbe für den Safeguard. Die Farbe
       sind die erwarteten Gesamtkosten: <strong>hell ist günstig, dunkel ist teuer.</strong>
-      Gesucht ist das hellste Feld.
+      Gesucht ist das hellste Feld – es ist weiß umrandet. Die Zahl darin ist derselbe
+      Wert in Tausend Alz; sie hilft dort, wo zwei Nachbarn fast gleich aussehen.
     </figcaption>
     <img src="heatmap-aufwertungskosten.svg" width="620" height="500" loading="lazy" decoding="async" alt="Heatmap der erwarteten Gesamtkosten für alle 121 Strategien. Am günstigsten ist Safeguard ab +9 ohne Erfolgsbooster, 42.657 Alz.">
   </figure>
@@ -224,7 +225,8 @@
   <h3>Ergebnis</h3>
   <p class="ergebnis">
     Die teuerste Strategie kostet das <strong>3,5-fache der günstigsten</strong>. Am günstigsten
-    fährt, wer den <strong>Safeguard ab +9</strong> einsetzt und auf Erfolgsbooster ganz verzichtet.
+    fährt mit <strong>42.657 Alz</strong>, wer den <strong>Safeguard ab +9</strong> einsetzt und
+    auf Erfolgsbooster ganz verzichtet.
   </p>
 
   <p>
@@ -253,11 +255,12 @@
 
   <p class="frage">
     Das Extreme Upgrade hat sieben Stufen, und jede verbraucht <strong>Extreme Cores</strong>.
-    Für die unteren Stufen zwei, vier oder sechs, ab der fünften jeweils <strong>zehn</strong>.
-    Jeder Core hat eine von zwölf Stufen, Lv1 bis Lv12, mit eigener Stärke und eigenem
-    Marktpreis. Die <strong>Summe der Stärken</strong> bestimmt die Erfolgschance – unter 360
-    ist ein Versuch gar nicht erst möglich. Misslingt er, wird das Schwert beschädigt; ein
-    Reparaturbausatz behebt das mit 50&nbsp;Prozent Wahrscheinlichkeit.
+    Für die ersten vier Stufen zwei, vier, sechs und acht, ab der fünften jeweils
+    <strong>zehn</strong>. Jeder Core hat eine von zwölf Stufen, Lv1 bis Lv12, mit eigener
+    Stärke und eigenem Marktpreis. Die <strong>Summe der Stärken</strong> bestimmt die
+    Erfolgschance, und jede Stufe hat ihre eigene Schwelle: 2, 12, 36, 180, 360, 370 und 400.
+    Darunter liegt die Chance bei 0&nbsp;%. Misslingt der Versuch, wird das Schwert
+    beschädigt; ein Reparaturbausatz behebt das mit 50&nbsp;Prozent Wahrscheinlichkeit.
     <strong>Welche zehn Cores sind zusammen am günstigsten?</strong>
   </p>
 
@@ -290,8 +293,8 @@
 
   <p>
     Aus zwölf Core-Stufen lassen sich zehn Cores auf <strong>352.716</strong> Arten
-    zusammenstellen. Davon erreichen nur <strong>1.838</strong> die Mindeststärke von 360 und
-    sind überhaupt zulässig. Eine Simulation braucht es dafür nicht: Der Erwartungswert lässt
+    zusammenstellen. Davon erreichen nur <strong>1.838</strong> die Schwelle von 360 und haben
+    überhaupt eine Erfolgschance. Eine Simulation braucht es dafür nicht: Der Erwartungswert lässt
     sich geschlossen berechnen, und 352.716 Fälle lassen sich vollständig durchzählen.
   </p>
 
@@ -316,8 +319,9 @@ return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
   </p>
 
   <p class="ergebnis">
-    Stärke über der Schwelle erhöht die Erfolgschance nur wenig und kostet überproportional.
-    Die billigste Zusammenstellung ist die, die die Schwelle <strong>gerade so</strong> erreicht.
+    Stärke über der Schwelle erhöht die Erfolgschance nur wenig – von 6 auf höchstens
+    8&nbsp;Prozent – und kostet überproportional. Die billigste Zusammenstellung ist die,
+    die die Schwelle <strong>gerade so</strong> erreicht.
   </p>
 
   <h3>Wie das gewachsen ist</h3>
@@ -385,8 +389,9 @@ return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
 
   <p>
     Die 26 Millionen wären übrigens rund <strong>70.000 Wiedergeburten</strong> – dieses Ziel
-    erreicht niemand. Genau das ist der Wert der Kurve: Sie sagt einem nicht nur, wie man
-    hinkommt, sondern auch, wo man vernünftigerweise aufhört.
+    erreicht niemand; nach heutigem Stand gelten schon 500 als gut. Genau das ist der Wert
+    der Kurve: Sie sagt einem nicht nur, wie man hinkommt, sondern auch, wo man
+    vernünftigerweise aufhört.
   </p>
 </section>
 
@@ -435,25 +440,28 @@ return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
 
   <h3>Vorgehen</h3>
   <p>
-    Die Grundlage ist dynamische Programmierung über alle 78 Nodes. Für den Schaden reicht sie
-    allein aber nicht. Anders als eine Anzahl ist Schaden eine stetige Größe – man müsste ihn
-    in Stufen runden, und dieser Rundungsfehler summiert sich über 78 Nodes auf; bei 1.500
-    Stufen lag er am steilen Ende der Kurve noch bei mehreren Prozent. Das Werkzeug rechnet
-    deshalb in zwei Schritten: Erst spannt ein Lagrange-Multiplikator die Kurve grob auf, dann
-    sucht ein exaktes Verfahren zwischen benachbarten Punkten nach. Gegen eine exakte
-    Vergleichsrechnung gemessen bleibt der mittlere Fehler bei <strong>0,2 bis 0,5
-    Prozent</strong>.
+    Die Grundlage ist dynamische Programmierung über alle 78 Nodes. Die funktioniert gut,
+    solange man etwas Zählbares verteilt. Schaden hat aber keine festen Schritte: Um ihn in
+    ein solches Verfahren zu stecken, müsste man ihn runden, und über 78 Nodes summieren sich
+    diese Rundungen – bei 1.500 Stufen auf mehrere Prozent.
+  </p>
+
+  <p>
+    Das Werkzeug dreht die Frage deshalb um. Es gibt jeder Wiedergeburt einen Preis und fragt
+    nur: Was lohnt sich, wenn sie so viel kostet? Das ist schnell beantwortet. Verschiebt man
+    den Preis Schritt für Schritt, entsteht daraus das Gerüst der Kurve; die Lücken dazwischen
+    füllt ein exaktes Verfahren. Gegen eine exakte Vergleichsrechnung gemessen bleiben
+    <strong>0,2 bis 0,5 Prozent</strong> Unterschied – weit weniger, als die Wahl des Rangs
+    ausmacht.
   </p>
 
   <figure>
     <figcaption class="davor">
       <strong>So liest man das Bild:</strong> Nach rechts, wie viele Wiedergeburten man
-      einsetzen will; nach oben der Schaden, den der beste Plan dafür erreicht. Jeder Zielrang
-      hat seine eigene Farbe – welche, sagt die Legende über dem Bild. Golden gestrichelt ist
-      immer die Kurve, die bei diesem Budget das beste Ergebnis liefert – und das ist nicht
-      immer dieselbe.
+      einsetzen will; nach oben der Schaden in Tausend, den der beste Plan dafür erreicht. Die
+      Zahlen an der waagerechten Achse sind die Punkte, ab denen der nächste Rang besser ist.
     </figcaption>
-    <img src="diagramm-rangwahl.svg" width="700" height="586" loading="lazy" decoding="async" alt="Schaden über dem Budget an Wiedergeburten, eine Kurve je Zielrang. Die Kurven kreuzen sich: das beste Ergebnis liefert nacheinander Angelus, Archangel, Raphael, Uriel und ab 823 Wiedergeburten Michael. Welcher Rang der beste ist, hängt also vom Budget ab.">
+    <img src="diagramm-rangwahl.svg" width="700" height="508" loading="lazy" decoding="async" alt="Schaden über dem Budget an Wiedergeburten, eine Kurve je Zielrang. Die Kurven kreuzen sich: das beste Ergebnis liefert nacheinander Angelus, Archangel, Raphael, Uriel und ab 823 Wiedergeburten Michael. Welcher Rang der beste ist, hängt also vom Budget ab.">
   </figure>
 
   <p>
@@ -514,10 +522,6 @@ return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
        startet es auf Englisch. -->
   <p class="werkzeug-start">
     <a class="knopf" href="myth-optimizer.html?lang=de" target="_blank" rel="noopener noreferrer">Werkzeug öffnen</a>
-    <span class="hinweis">
-      Öffnet in einem neuen Tab. Eine einzige Datei, rund 552&nbsp;KB, ohne Installation und
-      ohne Anmeldung – was man einträgt, bleibt im eigenen Browser.
-    </span>
   </p>
 </section>
 
