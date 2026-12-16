@@ -259,7 +259,7 @@
     <strong>zehn</strong>. Jeder Core hat eine von zwölf Stufen, Lv1 bis Lv12, mit eigener
     Stärke und eigenem Marktpreis. Die <strong>Summe der Stärken</strong> bestimmt die
     Erfolgschance, und jede Stufe hat ihre eigene Schwelle: 2, 12, 36, 180, 360, 370 und 400.
-    Darunter liegt die Chance bei 0&nbsp;%. Misslingt der Versuch, wird das Schwert
+    Darunter liegt die Chance bei 0&nbsp;Prozent. Misslingt der Versuch, wird das Schwert
     beschädigt; ein Reparaturbausatz behebt das mit 50&nbsp;Prozent Wahrscheinlichkeit.
     <strong>Welche zehn Cores sind zusammen am günstigsten?</strong>
   </p>
@@ -436,23 +436,6 @@ return (attemptCost + (1.0 - p) * expectedRepairCost) / p;</code></pre>
     sondern <strong>Schaden</strong>: Wer einmal einträgt, was ihm ein Punkt jedes
     Angriffswertes wert ist, bekommt von da an Pläne, die auf Schaden hin optimiert sind und
     nicht auf eine Hilfsgröße.
-  </p>
-
-  <h3>Vorgehen</h3>
-  <p>
-    Die Grundlage ist dynamische Programmierung über alle 78 Nodes. Die funktioniert gut,
-    solange man etwas Zählbares verteilt. Schaden hat aber keine festen Schritte: Um ihn in
-    ein solches Verfahren zu stecken, müsste man ihn runden, und über 78 Nodes summieren sich
-    diese Rundungen – bei 1.500 Stufen auf mehrere Prozent.
-  </p>
-
-  <p>
-    Das Werkzeug dreht die Frage deshalb um. Es gibt jeder Wiedergeburt einen Preis und fragt
-    nur: Was lohnt sich, wenn sie so viel kostet? Das ist schnell beantwortet. Verschiebt man
-    den Preis Schritt für Schritt, entsteht daraus das Gerüst der Kurve; die Lücken dazwischen
-    füllt ein exaktes Verfahren. Gegen eine exakte Vergleichsrechnung gemessen bleiben
-    <strong>0,2 bis 0,5 Prozent</strong> Unterschied – weit weniger, als die Wahl des Rangs
-    ausmacht.
   </p>
 
   <figure>
